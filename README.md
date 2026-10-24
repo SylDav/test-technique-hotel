@@ -1,3 +1,23 @@
+# Test technique – Gestion des réservations hôtelières
+
+> **📌 Version 1 : rendue dans le temps imparti (3 h)**
+>
+> Ce dépôt contient la version du test technique que j'ai **rendue dans le temps imparti**
+> lors d'un processus de recrutement. Elle est conservée telle quelle, sans retouche du code.
+>
+> La consigne était de réaliser le test en **3 h**, avec la possibilité de rendre ensuite,
+> si on le souhaitait, une version plus aboutie.
+>
+> ⏱️ **Temps de réalisation : 3 h**, code écrit sans utilisation d'IA générative.
+>
+> Une version plus aboutie, réalisée par la suite, viendra la compléter dans la suite de l'historique.
+>
+> **Stack :** Laravel, Blade, Vue.js 3, Bootstrap 5, SQLite
+>
+> L'énoncé original du test est reproduit ci-dessous.
+
+---
+
 # Test Technique - Gestion des Réservations Hôtelières
 
 ## 🏨 Contexte
