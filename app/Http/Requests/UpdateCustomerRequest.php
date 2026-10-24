@@ -22,9 +22,16 @@ class UpdateCustomerRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => 'required|email|unique:customers',
             'firstname' => 'required|string|max:255',
             'lastname' => 'required|string|max:255',
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'firstname.required' => 'Le prénom du client est requis.',
+            'lastname.required' => 'Le nom du client est requis.',
         ];
     }
 }

@@ -1,18 +1,30 @@
 # Test technique – Gestion des réservations hôtelières
 
-> **📌 Version 1 : rendue dans le temps imparti (3 h)**
+> **✨ Version 2 : version aboutie, réalisée après le temps imparti**
 >
-> Ce dépôt contient la version du test technique que j'ai **rendue dans le temps imparti**
-> lors d'un processus de recrutement. Elle est conservée telle quelle, sans retouche du code.
->
+> Ce dépôt présente un test technique réalisé lors d'un processus de recrutement.
 > La consigne était de réaliser le test en **3 h**, avec la possibilité de rendre ensuite,
 > si on le souhaitait, une version plus aboutie.
 >
-> ⏱️ **Temps de réalisation : 3 h**, code écrit sans utilisation d'IA générative.
+> La branche `main` contient cette **version aboutie**, qui a reçu d'excellents retours.
 >
-> Une version plus aboutie, réalisée par la suite, viendra la compléter dans la suite de l'historique.
+> ⏱️ **Temps de réalisation :** 3 h pour la version 1 rendue dans le temps imparti,
+> 5 h 45 au total pour cette version 2, code écrit sans utilisation d'IA générative.
+>
+> La version **rendue dans les 3 h** est conservée telle quelle sous le tag
+> [`v1.0`](https://github.com/SylDav/test-technique-hotel/tree/v1.0) ; la comparaison est visible ici : [`v1.0...v2.0`](https://github.com/SylDav/test-technique-hotel/compare/v1.0...v2.0).
 >
 > **Stack :** Laravel, Blade, Vue.js 3, Bootstrap 5, SQLite
+>
+> **Apports de cette version :**
+> - Liste des clients (tri par email, pagination par 5, date du dernier séjour via `withMax` sans requête N+1)
+> - Fiche client complète : dernier séjour, nombre de séjours, total dépensé, liste des séjours, modification et suppression avec confirmation
+> - Modification des séjours (formulaire avec sélection du statut)
+> - Création client + séjour dans une **transaction** (tout ou rien)
+> - Tri de la liste des séjours sécurisé par une liste blanche de colonnes (scope `sort`)
+> - Messages de validation en français et confirmations visuelles après chaque action
+> - Navigation avec onglet actif, nettoyage des vues et actions inutilisées
+> - Tests de fonctionnalité supplémentaires (suppression de séjours et de clients)
 >
 > L'énoncé original du test est reproduit ci-dessous.
 

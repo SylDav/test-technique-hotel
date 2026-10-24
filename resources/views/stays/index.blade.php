@@ -1,5 +1,10 @@
 <x-layout title="Hôtel CRM - Gestion des Séjours">
-
+    @if (session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
+    
     <div id="app">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h1 class="h3 text-dark">Gestion des Séjours</h1>
@@ -14,6 +19,13 @@
 
                 <div class="py-4">
                     @if (count($stays) > 0)
+                    <div class="text-start">
+                        <a href="{{ route('stays.index', ['sort' => 'price', 'direction' => 'asc']) }}" class="btn btn-primary btn-sm">Tri par prix ASC</a>
+                        <a href="{{ route('stays.index', ['sort' => 'price', 'direction' => 'desc']) }}" class="btn btn-primary btn-sm">Tri par prix DESC</a>
+                        <a href="{{ route('stays.index', ['sort' => 'date', 'direction' => 'asc']) }}" class="btn btn-primary btn-sm">Tri par date ASC</a>
+                        <a href="{{ route('stays.index', ['sort' => 'date', 'direction' => 'desc']) }}" class="btn btn-primary btn-sm">Tri par date DESC</a>
+                    
+                    </div>
                         <table class="table">
                             <thead>
                                 <tr>
@@ -43,6 +55,7 @@
                                                 <button type="submit" class="btn btn-danger btn-sm">Supprimer</button>
                                             </form>
                                             <a href="{{ route('customers.show', $stay->customer) }}" class="btn btn-primary btn-sm">Voir client</a>
+                                        </td>
                                     </tr>
                                 @endforeach
                                 

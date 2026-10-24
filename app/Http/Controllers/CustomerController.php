@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StoreCustomerRequest;
 use App\Http\Requests\UpdateCustomerRequest;
 use App\Models\Customer;
 
@@ -13,23 +12,13 @@ class CustomerController extends Controller
      */
     public function index()
     {
-        //
-    }
+        $customers = Customer::withMax('stays', 'start_date')
+            ->orderBy('email')
+            ->paginate(5);
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(StoreCustomerRequest $request)
-    {
-        //
+        return view('customers.index', [
+            'customers' => $customers,
+        ]);
     }
 
     /**
@@ -37,7 +26,13 @@ class CustomerController extends Controller
      */
     public function show(Customer $customer)
     {
-        //
+        $customer->load([
+            'stays' => fn ($query) => $query->orderBy('start_date', 'desc'),
+        ]);
+
+        return view('customers.show', [
+            'customer' => $customer,
+        ]);
     }
 
     /**
@@ -45,7 +40,9 @@ class CustomerController extends Controller
      */
     public function edit(Customer $customer)
     {
-        //
+        return view('customers.edit', [
+            'customer' => $customer,
+        ]);
     }
 
     /**
@@ -53,7 +50,9 @@ class CustomerController extends Controller
      */
     public function update(UpdateCustomerRequest $request, Customer $customer)
     {
-        //
+        $customer->update($request->validated());
+
+        return redirect()->route('customers.index')->with('success', 'Client ' . $customer->getFullName() . ' mis à jour avec succès.');
     }
 
     /**
@@ -61,6 +60,8 @@ class CustomerController extends Controller
      */
     public function destroy(Customer $customer)
     {
-        //
+        $customer->delete();
+
+        return redirect()->route('customers.index')->with('success', 'Client supprimé avec succès.');
     }
 }

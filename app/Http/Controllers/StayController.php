@@ -7,17 +7,20 @@ use App\Http\Requests\StoreStayRequest;
 use App\Http\Requests\UpdateStayRequest;
 use App\Models\Customer;
 use App\Models\Stay;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class StayController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         $stays = Stay::with('customer')
-            ->orderBy('start_date', 'desc')
-            ->paginate(5);
+            ->sort($request->query('sort'), $request->query('direction'))
+            ->paginate(5)
+            ->withQueryString();
 
         return view('stays.index', [
             'stays' => $stays,
@@ -37,26 +40,17 @@ class StayController extends Controller
      */
     public function store(StoreStayRequest $request)
     {
-        $validated = $request->validated();
+        // Permet de créer toutes les entités ou aucune s'il y a une erreur
+        DB::transaction(function () use ($request) {
+            $customer = Customer::create($request->validated('customer'));
 
-        $customer = Customer::create($validated['customer']);
+            $stayData = $request->validated('stay');
+            $stayData['status'] = StayStatus::PENDING;
 
-        $stay = new Stay($validated['stay']);
-        $stay->customer()->associate($customer);
-        $stay->status = StayStatus::PENDING;
-        $stay->save();
+            $customer->stays()->create($stayData);
+        });
 
         return redirect()->route('stays.index')->with('success', 'Séjour créé avec succès.');
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Stay $stay)
-    {
-        return view('stays.show', [
-            'stay' => $stay,
-        ]);
     }
 
     /**
@@ -66,6 +60,7 @@ class StayController extends Controller
     {
         return view('stays.edit', [
             'stay' => $stay,
+            'stayStatuses' => StayStatus::cases(),
         ]);
     }
 
